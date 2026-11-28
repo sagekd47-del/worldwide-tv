@@ -339,7 +339,6 @@ function updateAuthUI(){
  const u=getUser();
  document.querySelectorAll("[data-user-name]").forEach(el=>el.textContent=u?.username||u?.name||"Guest");
  const login=document.getElementById("loginBtn"); if(login){login.textContent=u?"Settings":"Sign in"; login.href=u?"settings.html":"login.html";}
- const dl=document.getElementById("downloadTopBtn"); if(dl) dl.href="download.html";
 }
 
 

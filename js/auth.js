@@ -11,7 +11,7 @@ function toast(msg){
   let x=document.createElement('div'); x.className='toast'; x.textContent=msg;
   document.body.appendChild(x); setTimeout(()=>x.remove(),3200);
 }
-function goHome(){sessionStorage.setItem('st_splash_home.html','1'); setTimeout(()=>location.href='home.html',350);}
+function goHome(){location.replace('home.html');}
 function readAccounts(){try{const a=JSON.parse(localStorage.getItem(AUTH_KEY)||'[]');return Array.isArray(a)?a:[]}catch(_){return []}}
 function saveAccounts(a){localStorage.setItem(AUTH_KEY,JSON.stringify(a))}
 function normalizeEmail(v){return String(v||'').trim().toLowerCase()}

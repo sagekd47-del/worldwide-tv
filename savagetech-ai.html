@@ -235,7 +235,7 @@ function localReply(question){
  if(/account|login|sign in|signup|register|password/.test(q)) return answerFromFAQ(q) || `You can use the Sign in and Sign up pages for your SavageTech TV account. If you have forgotten a password, use the account recovery option available on the current site if configured.`;
  if(/profile|avatar|username/.test(q)) return answerFromFAQ(q) || `Your profile area is where your account information and profile details can be managed.`;
  if(/settings|dark mode|autoplay|preferences/.test(q)) return answerFromFAQ(q) || `Open Settings to manage the available SavageTech TV preferences and account settings.`;
- if(/download|apk|android|iphone|ios|windows|mac/.test(q)) return answerFromFAQ(q) || `Open the Download Center to see the available SavageTech TV download options.`;
+ if(/download|apk|android|iphone|ios|windows|mac/.test(q)) return answerFromFAQ(q) || `SavageTech TV is currently provided as a web experience. Open the website in your device browser; no separate app download section is available.`;
  if(/contact|support|help|message|email/.test(q)) return answerFromFAQ(q) || `For support, open the Support page. You can send a message there, and SavageTech TV support can be contacted using the configured support details.`;
  if(/privacy|private|data|local storage/.test(q)) return answerFromFAQ(q) || `The Privacy page explains how the website handles information and browser-local data.`;
  if(/terms|legal|responsible|rules/.test(q)) return answerFromFAQ(q) || `The Terms page contains the site's legal and usage information.`;
@@ -275,5 +275,6 @@ input.addEventListener('input',autoResize);input.addEventListener('keydown',e=>{
 form.addEventListener('submit',async e=>{e.preventDefault();const u=getUser();if(!u?.username){gate.hidden=false;return}const text=input.value.trim();if(!text||sendBtn.disabled)return;input.value='';autoResize();sendBtn.disabled=true;try{await sendMessageToAI(text,u)}catch(err){document.getElementById('typing')?.remove();addMessage('assistant','Sorry — I could not process that message. '+(err?.message||''))}finally{sendBtn.disabled=false;input.focus()}});
 const u=getUser();updateWelcomeName();if(u?.username){userLabel.textContent='@'+u.username;gate.hidden=true}else{userLabel.textContent='Guest Viewer';gate.hidden=false;input.disabled=true;sendBtn.disabled=true;voiceBtn.disabled=true}if(!currentChatId)currentChatId='chat-'+Date.now();refreshHistory();loadKnowledge();
 </script>
+<script src="js/device-ui.js"></script>
 </body>
 </html>
