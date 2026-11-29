@@ -7,7 +7,7 @@
   <title>Watch — SavageTech TV</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="watch-body">
 <header class="topbar">
   <a class="brand" href="home.html"><img class="brand-logo" src="assets/logo.png" alt="SavageTech TV"><span class="santa-hat" aria-hidden="true"></span></a>
   <a class="back" href="home.html">⬅️ Back</a>
@@ -17,6 +17,12 @@
 </header>
 
 <main class="watch-page">
+  <div class="watch-layout">
+    <aside class="watch-channel-sidebar" aria-label="Channel list">
+      <div class="watch-sidebar-heading"><span class="section-kicker">CHANNELS</span><strong>Browse channels</strong></div>
+      <div class="channel-grid" id="moreGrid"></div>
+    </aside>
+    <div class="watch-main">
   <div class="video-shell" id="playerShell">
     <div class="video-screen" id="videoScreen">
       <video id="videoPlayer" class="video-player" playsinline webkit-playsinline preload="auto" crossorigin="anonymous"></video>
@@ -24,6 +30,7 @@
         <div class="play-orb" id="bigPlayOrb">▶</div>
         <div class="player-status" id="playerStatus">Loading stream…</div>
       </div>
+      <button class="control-btn player-lock-overlay" id="lockBtn" type="button" aria-label="Lock player controls" title="Lock controls">🔓</button>
       <div class="video-title" id="playerTitle">SavageTech TV — Channel 1</div>
       <div class="player-error" id="playerError" hidden></div>
     </div>
@@ -32,7 +39,11 @@
       <div class="progress" id="progressTrack" role="slider" aria-label="Video progress"><i id="progressFill"></i></div>
       <button class="control-btn" id="muteBtn" type="button" aria-label="Mute or unmute">🔊</button>
       <div class="settings-wrap"><button class="control-btn" id="subtitleBtn" type="button" aria-label="Subtitles">CC</button><div class="settings-menu subtitle-menu" id="subtitleMenu"><div class="settings-label">Subtitles</div><button type="button" data-subtitle="off">Off</button><div id="subtitleOptions" class="subtitle-options"></div></div></div>
-      <div class="settings-wrap"><button class="control-btn" id="settingsBtn" type="button" aria-label="Player settings">⚙</button><div class="settings-menu" id="settingsMenu"><div class="settings-label">Playback speed</div><button type="button" data-speed="0.5">0.5×</button><button type="button" data-speed="1">1× Normal</button><button type="button" data-speed="1.5">1.5×</button><button type="button" data-speed="2">2×</button><div class="settings-label">Video quality</div><div id="qualityOptions" class="quality-options"><button type="button" data-quality="auto">Auto</button></div><div class="settings-label">Screen mode</div><button type="button" data-orientation="landscape">▭ Landscape</button><button type="button" data-orientation="portrait">▯ Portrait</button></div></div>
+      <div class="settings-wrap"><button class="control-btn" id="settingsBtn" type="button" aria-label="Player settings">⚙</button><div class="settings-menu" id="settingsMenu"><div class="settings-label">Picture</div>
+      <label class="player-range-label">Brightness <input id="brightnessRange" type="range" min="50" max="150" value="100"></label>
+      <label class="player-range-label">Volume <input id="volumeRange" type="range" min="0" max="100" value="100"></label>
+      <div class="settings-label">Audio track</div><div id="audioOptions" class="audio-options"><button type="button" data-audio="0">Default</button></div>
+      <div class="settings-label">Playback speed</div><button type="button" data-speed="0.5">0.5×</button><button type="button" data-speed="1">1× Normal</button><button type="button" data-speed="1.5">1.5×</button><button type="button" data-speed="2">2×</button><div class="settings-label">Video quality</div><div id="qualityOptions" class="quality-options"><button type="button" data-quality="auto">Auto</button></div><div class="settings-label">Screen mode</div><button type="button" data-orientation="landscape">▭ Landscape</button><button type="button" data-orientation="portrait">▯ Portrait</button></div></div>
       <button class="control-btn" id="pipBtn" type="button" aria-label="Picture in Picture" title="Mini player / Picture in Picture">▣</button>
       <button class="control-btn" id="fullscreenBtn" type="button" aria-label="Fullscreen">⛶</button>
     </div>
@@ -52,8 +63,9 @@
         <h2>More channels</h2>
       </div>
     </div>
-    <div class="channel-grid" id="moreGrid"></div>
   </section>
+    </div>
+  </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/dashjs@5.0.3/dist/modern/umd/dash.all.min.js" onerror="this.onerror=null;this.src='https://cdn.dashjs.org/latest/dash.all.min.js'"></script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.15/dist/hls.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/hls.js@1.6.15/dist/hls.min.js'"></script>

@@ -338,7 +338,14 @@ function getUser(){try{return JSON.parse(localStorage.getItem("st_user")||"null"
 function updateAuthUI(){
  const u=getUser();
  document.querySelectorAll("[data-user-name]").forEach(el=>el.textContent=u?.username||u?.name||"Guest");
- const login=document.getElementById("loginBtn"); if(login){login.textContent=u?"Settings":"Sign in"; login.href=u?"settings.html":"login.html";}
+ const login=document.getElementById("loginBtn");
+ if(login){
+   login.href=u?"profile.html":"login.html";
+   login.innerHTML=u?'<span class="profile-nav-icon" aria-hidden="true">♙</span><span class="login-label">Profile</span>':'<span class="login-label">Sign in</span>';
+   login.setAttribute("aria-label",u?"Open Profile":"Sign in");
+   login.title=u?"Profile":"Sign in";
+   login.classList.toggle("is-profile",!!u);
+ }
 }
 
 
@@ -373,6 +380,10 @@ function player(){
   const watchDesc=document.getElementById("watchDesc");
   const playBtn=document.getElementById("playBtn");
   const muteBtn=document.getElementById("muteBtn");
+  const lockBtn=document.getElementById("lockBtn");
+  const brightnessRange=document.getElementById("brightnessRange");
+  const volumeRange=document.getElementById("volumeRange");
+  const audioOptions=document.getElementById("audioOptions");
   const fullscreenBtn=document.getElementById("fullscreenBtn");
   const pipBtn=document.getElementById("pipBtn");
   const subtitleBtn=document.getElementById("subtitleBtn");
@@ -385,6 +396,7 @@ function player(){
   const progressTrack=document.getElementById("progressTrack");
   const bigPlayOrb=document.getElementById("bigPlayOrb");
   const moreGrid=document.getElementById("moreGrid");
+  const favBtn=document.getElementById("favBtn");
 
   let hls=null, dash=null, currentObjectUrl=null, retryTimer=null, tracks=[];
   const isLocalServer=location.protocol==="http:" || location.protocol==="https:";
@@ -654,10 +666,12 @@ function player(){
           enableWorker:true,
           // Prefer stability on slower connections over ultra-low latency.
           lowLatencyMode:false,
-          backBufferLength:20,
-          maxBufferLength:30,
-          maxMaxBufferLength:60,
-          maxBufferSize:45*1000*1000,
+          backBufferLength:30,
+          maxBufferLength:45,
+          maxMaxBufferLength:90,
+          maxBufferSize:60*1000*1000,
+          maxBufferHole:0.5,
+          nudgeMaxRetry:8,
           liveSyncDurationCount:5,
           liveMaxLatencyDurationCount:10,
           startLevel:-1,
@@ -677,7 +691,9 @@ function player(){
         hls.on(Hls.Events.MANIFEST_PARSED,(_,data)=>{
           finishLoad(item.name);
           setQualityButtons(data.levels||[],q=>{hls.currentLevel=q});
+          renderAudioTracks();
         });
+        hls.on(Hls.Events.AUDIO_TRACKS_UPDATED,renderAudioTracks);
         hls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED,(_,data)=>{
           tracks=data.subtitleTracks||[];
           showTracks();
@@ -713,13 +729,61 @@ function player(){
   if(watchName) watchName.textContent=item.name || "Live Channel";
   if(watchDesc) watchDesc.textContent=item.desc || "Live channel streaming on SavageTech TV.";
   if(moreGrid){
-    const more=channels.filter(c=>c.id!==item.id && c.name && c.stream).slice(0,12);
-    moreGrid.innerHTML=more.map(card).join("");
+    // Keep the "More channels" rail within the selected channel's category.
+    // Never send viewers back to the full Home directory from the player.
+    const selectedCategory=String(item.cat || "").trim();
+    const more=channels.filter(c=>
+      String(c.id)!==String(item.id) &&
+      c.name && c.stream &&
+      selectedCategory &&
+      String(c.cat || "").trim().toLowerCase()===selectedCategory.toLowerCase()
+    );
+    const categoryHeading=document.querySelector(".watch-sidebar-heading strong");
+    if(categoryHeading) categoryHeading.textContent=selectedCategory ? `${selectedCategory} channels` : "More channels";
+    moreGrid.innerHTML=more.length
+      ? more.map(card).join("")
+      : `<div class="empty-state">No other channels available in this category yet.</div>`;
   }
+
+  // Favorites are stored locally and rendered on profile.html.
+  if(favBtn && item.id!=null){
+    const favoriteKey="st_favorites";
+    const readFavorites=()=>{try{const v=JSON.parse(localStorage.getItem(favoriteKey)||"[]");return Array.isArray(v)?v:[]}catch(_){return []}};
+    const paintFavorite=()=>{const on=readFavorites().some(v=>String(v)===String(item.id));favBtn.textContent=on?"♥ Added to Favorites":"♡ Add to Favorites";favBtn.classList.toggle("is-favorite",on);};
+    paintFavorite();
+    favBtn.addEventListener("click",()=>{
+      const current=readFavorites();
+      const exists=current.some(v=>String(v)===String(item.id));
+      const next=exists?current.filter(v=>String(v)!==String(item.id)):[...current,item.id];
+      localStorage.setItem(favoriteKey,JSON.stringify(next));
+      paintFavorite();
+    });
+  }
+
 
   playBtn?.addEventListener("click",()=>video.paused?video.play().catch(()=>{}):video.pause());
   bigPlayOrb?.addEventListener("click",()=>video.paused?video.play().catch(()=>{}):video.pause());
   muteBtn?.addEventListener("click",()=>{video.muted=!video.muted;muteBtn.textContent=video.muted?"🔇":"🔊"});
+  // VLC-style picture, volume and control-lock tools.
+  let pictureBrightness=100, controlsLocked=false;
+  brightnessRange?.addEventListener("input",()=>{pictureBrightness=Number(brightnessRange.value)||100;video.style.filter=`brightness(${pictureBrightness}%)`;});
+  volumeRange?.addEventListener("input",()=>{video.volume=Math.max(0,Math.min(1,Number(volumeRange.value)/100));video.muted=video.volume===0;if(muteBtn)muteBtn.textContent=video.muted?"🔇":"🔊";});
+  lockBtn?.addEventListener("click",()=>{
+    controlsLocked=!controlsLocked;
+    shell?.classList.toggle("controls-locked",controlsLocked);
+    lockBtn.textContent=controlsLocked?"🔒":"🔓";
+    lockBtn.setAttribute("aria-label",controlsLocked?"Unlock player controls":"Lock player controls");
+  });
+  // Keep volume slider synchronized with media changes.
+  video.addEventListener("volumechange",()=>{if(volumeRange)volumeRange.value=String(Math.round(video.volume*100));});
+  function renderAudioTracks(){
+    if(!audioOptions)return;
+    const tracks=hls?.audioTracks||[];
+    if(!tracks.length){audioOptions.innerHTML='<span class="player-option-note">Audio tracks are provided by the stream.</span>';return;}
+    audioOptions.innerHTML=tracks.map((t,i)=>`<button type="button" data-audio="${i}">${esc(t.name||t.lang||`Track ${i+1}`)}</button>`).join("");
+    audioOptions.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(hls)hls.audioTrack=Number(b.dataset.audio);audioOptions.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));}));
+  }
+
   function isTouchMobile(){
     try{
       return window.matchMedia("(pointer:coarse)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -977,7 +1041,76 @@ function player(){
 
 }
 
-splash();renderFeaturedSlider();renderHome();initChannelSearch();player();profile();updateAuthUI();
+
+function profile(){
+ const page=document.querySelector(".profile-page");
+ if(!page) return;
+ const user=getUser();
+ const nameEl=document.getElementById("profileName");
+ const emailEl=document.getElementById("profileEmail");
+ const avatarEl=document.getElementById("avatar");
+ const usernameInput=document.getElementById("usernameInput");
+ const emailInput=document.getElementById("emailInput");
+ const form=document.getElementById("profileForm");
+ const favGrid=document.getElementById("favGrid");
+ const logout=document.getElementById("logoutBtn");
+ if(!user){
+   if(nameEl) nameEl.textContent="Guest Viewer";
+   if(emailEl) emailEl.textContent="Sign in to personalize your experience.";
+   if(favGrid) favGrid.innerHTML='<div class="empty-state">Sign in to view and save your favorite channels.</div>';
+   if(form) form.hidden=true;
+   if(logout) logout.textContent="Sign in";
+   logout?.addEventListener("click",()=>location.href="login.html",{once:true});
+   return;
+ }
+ const displayName=user.username||user.name||"Viewer";
+ if(nameEl) nameEl.textContent=displayName;
+ if(emailEl) emailEl.textContent=user.email||"";
+ if(avatarEl) avatarEl.textContent=(displayName.trim()[0]||"S").toUpperCase();
+ if(usernameInput) usernameInput.value=user.username||user.name||"";
+ if(emailInput) emailInput.value=user.email||"";
+ if(user.photo && avatarEl){
+   avatarEl.style.backgroundImage=`url("${user.photo}")`;
+   avatarEl.style.backgroundSize="cover";
+   avatarEl.textContent="";
+ }
+ const favKey="st_favorites";
+ let favorites=[];
+ try{favorites=JSON.parse(localStorage.getItem(favKey)||"[]")}catch(_){}
+ if(!Array.isArray(favorites)) favorites=[];
+ const all=getChannels();
+ const selected=all.filter(c=>favorites.some(v=>String(v)===String(c.id)));
+ if(favGrid) favGrid.innerHTML=selected.length?selected.map(card).join(""):'<div class="empty-state">No favorite channels yet. Open a channel and add it to Favorites.</div>';
+ form?.addEventListener("submit",e=>{
+   e.preventDefault();
+   const next=(usernameInput?.value||"").trim();
+   if(next.length<3){alert("Username must be at least 3 characters.");return}
+   const updated={...getUser(),username:next,name:next};
+   localStorage.setItem("st_user",JSON.stringify(updated));
+   if(nameEl) nameEl.textContent=next;
+   if(avatarEl && !updated.photo) avatarEl.textContent=next[0].toUpperCase();
+   updateAuthUI();
+   alert("Profile updated.");
+ });
+ const avatarInput=document.getElementById("avatarInput");
+ avatarInput?.addEventListener("change",()=>{
+   const file=avatarInput.files?.[0]; if(!file)return;
+   if(!file.type.startsWith("image/"))return;
+   const reader=new FileReader();
+   reader.onload=()=>{
+     const updated={...getUser(),photo:String(reader.result)};
+     localStorage.setItem("st_user",JSON.stringify(updated));
+     if(avatarEl){avatarEl.style.backgroundImage=`url("${reader.result}")`;avatarEl.style.backgroundSize="cover";avatarEl.textContent=""}
+   };
+   reader.readAsDataURL(file);
+ });
+}
+
+try{splash();}catch(e){console.warn("Splash initialization:",e)}
+try{renderFeaturedSlider();renderHome();initChannelSearch();player();profile();}catch(e){console.error("SavageTech page initialization:",e)}
+updateAuthUI();
+window.addEventListener("pageshow",updateAuthUI);
+window.addEventListener("storage",e=>{if(e.key==="st_user")updateAuthUI();});
 
 
 /* =========================
