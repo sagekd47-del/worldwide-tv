@@ -1,85 +1,49 @@
-# SavageTech TV — Pro Starter
+# THE GRAND TRANSITION — 2026 → 2027
 
-A modern, responsive front-end TV streaming website created from scratch and branded as **SavageTech TV**.
+A lightweight, responsive New Year celebration website built with plain HTML, CSS and vanilla JavaScript.
 
-## Included
-- Home page with hero section
-- Live TV channel cards
-- Sports / Movies / News sections
-- Search
-- Watch/player page
-- Favorites
-- Local demo login/signup
-- Profile page
-- Admin dashboard for adding/editing/deleting channels
-- Responsive mobile navigation
-- No build step required
+## What's included
+- Cinematic year-transition landing page and responsive layouts.
+- Live countdown to **1 January 2027, 00:00 East Africa Time (UTC+3)**.
+- Canvas-based lightweight fireworks and locally generated optional chime sound.
+- English / Kiswahili language switch for key navigation and introductory copy.
+- 2026 farewell, memory vault, 2027 intentions, rotating wishes and guestbook.
+- Share support using the device share sheet, with clipboard fallback.
+- No Node.js, npm, Vite, build step, API key, database or paid service required.
 
-## Run
-Open `index.html` to start the 7-second splash screen, which then opens `home.html`.
+## Preview locally
+Open `public/index.html` in a modern browser. For a more realistic local web-server preview, serve the `public` directory with any static file server.
 
-For best results, use a local static server (for example VS Code Live Server).
+## Deploy on Wasmer
+This project follows Wasmer's static-site layout:
+- `public/` contains all website assets.
+- `settings/config.toml` configures the static web server.
+- `Staticfile` points the static site root to `public`.
 
-## Adding real streams
-The admin dashboard accepts a stream URL, but this starter does not include a backend or stream proxy. For real production streaming, connect the player to your licensed stream provider and use a secure backend/database.
+You can upload the project through Wasmer's static-site workflow or connect the project repository to Wasmer. For the CLI workflow, install and log in to Wasmer, then follow the current Wasmer static-site quickstart:
+https://docs.wasmer.io/edge/guides/static-site/
 
-## Production security
-The admin page is intentionally a front-end demo. Do not use browser-only localStorage as real authentication or authorization. For production, use a server/database and proper authentication rules.
+The Wasmer static-site template documents deployment with `wasmer deploy`. Depending on the current CLI/template workflow, Wasmer may ask you to initialize or create the app before the first deployment.
 
-## SavageTech AI — OpenAI setup
+## Important functionality notes
+- Countdown uses the explicit East Africa time offset `+03:00`, not the visitor's device timezone.
+- Intentions and guestbook entries use browser `localStorage`. They are private to the browser/device where they are entered; they are **not** shared with other visitors and may be cleared if browser data is removed.
+- To make the guestbook public and synchronized across visitors, connect a backend/database (not included in this static-only edition).
+- Sound is generated with the browser Web Audio API after the visitor taps the sound button. Browsers generally block autoplay until user interaction.
+- Google Fonts are optional remote typography. If offline, the site falls back to system serif/sans-serif fonts.
+- Fireworks and animations respect reduced-motion preferences where practical.
 
-The SavageTech AI page uses `/api/chat`. The OpenAI secret key is kept on the server and is loaded from `.env`, not from `savagetech-ai.html`.
-
-1. Install Node.js 18+ (20+ recommended).
-2. Open a terminal in the `SavageTech_TV_Pro-01` folder.
-3. Run `npm install`.
-4. Copy `.env.example` to `.env`.
-5. Open `.env` and replace `sk-your-openai-api-key-here` with the real OpenAI API key.
-6. Run `npm start`.
-7. Open `http://localhost:3000/savagetech-ai.html`.
-
-Keep `.env` private and never upload it to GitHub or expose it in browser code.
-
-
-## Render deployment (recommended)
-This project now includes `server.js` and `render.yaml`. Deploy it as a **Render Web Service**, not a Static Site:
-- Build Command: `npm install`
-- Start Command: `npm start`
-- Add `OPENAI_API_KEY` in Render Environment Variables (never commit `.env`).
-- Optional: `OPENAI_MODEL=gpt-4o-mini` (the standard model used by this build).
-
-The server serves `index.html`, `home.html`, `player.html`, and `/api/chat`. It also provides `/player`, `/home`, and `/ai` aliases. This prevents the common 404 caused by deploying only part of the HTML files or using the wrong service type.
-
-## Important security note
-The previous package contained an OpenAI secret key in `.env`. This fixed package deliberately removes `.env`. If that key was real and was ever uploaded to GitHub/another public service, revoke/rotate it in the OpenAI platform immediately and create a new key stored only in Render Environment Variables.
-
-## ZIP-friendly free deployment
-For a ZIP-based deployment, Cloudflare Pages Direct Upload or Netlify Drop are easier choices than GitHub. If using Render, connect the GitHub repository and deploy the whole project as a Web Service.
-
-
-## Download Center
-The website now has `download.html` with real byte-based download progress. Replace the placeholder platform URLs in `downloads/download-config.json` with real uploaded builds or official store URLs. Do not create fake APK/IPA/EXE/DMG files. A website URL cannot automatically become all native app formats; each native platform requires a real build.
-
-## Gmail SMTP
-For feedback/support email, copy `.env.example` to `.env` on the server and set `SMTP_PASS` to a Google App Password for `info.savagetech@gmail.com`. Never commit `.env`.
-
-
-## SavageTech AI local testing
-
-Live Server only serves the HTML files; it does not run `/api/chat`. To test AI locally, open a terminal in this project and run:
-
-```bash
-npm install
-npm start
+## Project structure
+```text
+Grand_Transition_2026_2027/
+├── public/
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   └── assets/
+│       └── favicon.svg
+├── settings/
+│   └── config.toml
+├── Staticfile
+└── README.md
 ```
-
-Then keep Live Server open if you prefer; the AI page automatically sends localhost Live Server requests to `http://localhost:3000/api/chat`. Set `OPENAI_API_KEY` in your environment before starting the server.
-
-
-## VOD resume and mini-player
-- Finite-duration VOD playback positions are stored in browser localStorage for 30 minutes and restored after refresh.
-- Live streams are not treated as VOD resume sessions.
-- The player includes a Picture-in-Picture button when the browser supports it. PiP can keep the video visible over other apps; the browser/OS controls the actual floating window.
-
-## Windows local streaming test (including .hls)
-Use the included `LOCAL_TEST_WINDOWS.md`. For real stream testing, run the Node media backend (not VS Code Live Server): open a terminal in the project root, run `cd media-backend`, `npm install`, then `npm start`, and open `http://localhost:3000/index.html`. The backend serves the project root and supports the stream proxy/transcoding APIs. `.hls` and `.m3u8` are both detected as HLS playlists.

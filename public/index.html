@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b13">
+  <meta name="description" content="A beautiful digital celebration as we say goodbye to 2026 and welcome 2027.">
+  <title>The Grand Transition — 2026 to 2027</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="The Grand Transition home">
+      <span class="brand-mark">✦</span><span>THE <b>GRAND</b> TRANSITION</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#farewell" data-i18n="navFarewell">Farewell</a>
+      <a href="#moments" data-i18n="navMoments">Memories</a>
+      <a href="#intentions" data-i18n="navIntentions">Intentions</a>
+      <a href="#wishes" data-i18n="navWishes">Wishes</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="languageBtn" aria-label="Change language">SW</button>
+      <button class="icon-btn" id="soundBtn" aria-label="Toggle celebration sound" title="Sound off">♫</button>
+      <a class="nav-cta" href="#countdown" data-i18n="celebrate">Celebrate <span>↗</span></a>
+    </div>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+  </header>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#farewell">Farewell</a><a href="#moments">Memories</a><a href="#intentions">Intentions</a><a href="#wishes">Wishes</a>
+  </div>
+
+  <main id="home">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">A MOMENT BETWEEN TWO WORLDS</span><span class="eyebrow-line"></span></div>
+        <p class="hero-kicker" data-i18n="kicker">ONE CHAPTER ENDS. ANOTHER BEGINS.</p>
+        <h1>Goodbye <em>2026.</em><br><span class="welcome-word">Hello <strong>2027.</strong></span></h1>
+        <p class="hero-description" data-i18n="heroDescription">For everything we survived, everything we learned, and everything beautiful still waiting to happen.</p>
+        <div class="hero-buttons">
+          <a class="button button-gold" href="#countdown" data-i18n="enterMoment">Enter the moment <span>↗</span></a>
+          <a class="text-link" href="#farewell" data-i18n="lookBack">Take a moment to look back <span>↓</span></a>
+        </div>
+        <div class="hero-footnote"><span class="live-dot"></span><span data-i18n="timezone">COUNTING DOWN IN EAST AFRICA TIME · UTC+3</span></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract golden orbital artwork">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="year-orb"><span class="orb-small">THE NEXT CHAPTER</span><strong>27</strong><span class="orb-bottom">BEGINS WITH YOU</span></div>
+        <span class="spark spark-1">✦</span><span class="spark spark-2">✧</span><span class="spark spark-3">✦</span>
+        <div class="art-caption">A NEW LIGHT<br><b>IS RISING</b></div>
+      </div>
+      <div class="scroll-cue"><span></span> SCROLL TO DISCOVER</div>
+    </section>
+
+    <section class="countdown-section section-wrap" id="countdown">
+      <div class="section-heading centered">
+        <span class="overline">THE FINAL MOMENTS</span>
+        <h2>Every second is a <em>gift.</em></h2>
+        <p data-i18n="countdownIntro">The world is turning a page. Be here when it happens.</p>
+      </div>
+      <div class="countdown-frame">
+        <div class="countdown-top"><span><i class="live-dot"></i> LIVE COUNTDOWN</span><span id="clockLabel">EAST AFRICA TIME · UTC+3</span></div>
+        <div class="count-grid" id="countdownGrid">
+          <div class="count-unit"><strong id="days">000</strong><span>DAYS</span></div><b class="count-colon">:</b>
+          <div class="count-unit"><strong id="hours">00</strong><span>HOURS</span></div><b class="count-colon">:</b>
+          <div class="count-unit"><strong id="minutes">00</strong><span>MINUTES</span></div><b class="count-colon">:</b>
+          <div class="count-unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
+        </div>
+        <div class="countdown-bottom"><span>31 DECEMBER 2026</span><span class="countdown-star">✦</span><span>01 JANUARY 2027</span></div>
+        <div class="transition-message" id="transitionMessage" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="farewell-section section-wrap" id="farewell">
+      <div class="section-heading">
+        <span class="overline">01 / THE FAREWELL</span>
+        <h2>Dear 2026,<br><em>you changed us.</em></h2>
+      </div>
+      <div class="farewell-grid">
+        <div class="farewell-quote"><span class="quote-mark">“</span><p>Not every day was easy. Not every plan worked. But every sunrise gave us another chance to try, to grow, to forgive, and to begin again.</p><span class="quote-signature">WITH GRATITUDE, WE LET GO.</span></div>
+        <div class="farewell-side">
+          <div class="side-rule"></div><p data-i18n="farewellText">We leave behind what made us smaller, carry forward what made us stronger, and honour every version of ourselves that made it this far.</p>
+          <div class="mini-stat-row"><div><strong>365</strong><span>DAYS OF POSSIBILITY</span></div><div><strong>∞</strong><span>LESSONS TO KEEP</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="memories-section section-wrap" id="moments">
+      <div class="section-heading centered">
+        <span class="overline">02 / THE MEMORY VAULT</span>
+        <h2>Keep the moments.<br><em>Release the rest.</em></h2>
+        <p data-i18n="memoryIntro">A little space to honour the things that made your 2026 yours.</p>
+      </div>
+      <div class="memory-grid">
+        <article class="memory-card memory-feature"><div class="memory-icon">✧</div><span>THE HIGHLIGHTS</span><h3>Moments that<br>made you smile.</h3><p>Remember the unexpected joy, the people who showed up, and the little victories that meant everything.</p><div class="memory-number">01</div></article>
+        <article class="memory-card"><div class="memory-icon">◇</div><span>THE LESSONS</span><h3>What made you<br>wiser.</h3><p>Every challenge left a lesson. Every ending made room for a new perspective.</p><div class="memory-number">02</div></article>
+        <article class="memory-card"><div class="memory-icon">✦</div><span>THE COURAGE</span><h3>How far you've<br>come.</h3><p>Give yourself credit for the battles nobody saw and the steps you took anyway.</p><div class="memory-number">03</div></article>
+      </div>
+    </section>
+
+    <section class="intentions-section section-wrap" id="intentions">
+      <div class="intentions-copy">
+        <span class="overline">03 / THE NEXT CHAPTER</span>
+        <h2>Make room for<br><em>what matters.</em></h2>
+        <p data-i18n="intentionsIntro">Your 2027 doesn't need a perfect plan. It needs a meaningful beginning. Write down what you want to welcome into your life.</p>
+        <div class="intention-note">✦ YOUR WORDS. YOUR DIRECTION. YOUR YEAR.</div>
+      </div>
+      <div class="intention-panel">
+        <div class="panel-head"><span>MY 2027 INTENTIONS</span><span class="panel-star">✧</span></div>
+        <label for="intentionInput">WHAT DO YOU WANT TO MAKE HAPPEN?</label>
+        <textarea id="intentionInput" maxlength="500" placeholder="This year, I choose to..."></textarea>
+        <div class="input-foot"><span id="charCount">0 / 500</span><button class="button button-gold button-small" id="saveIntention">Save my intention ↗</button></div>
+        <div class="saved-intentions" id="savedIntentions" aria-live="polite"></div>
+        <p class="privacy-note">Saved on this device only · Your thoughts stay yours.</p>
+      </div>
+    </section>
+
+    <section class="wishes-section section-wrap" id="wishes">
+      <div class="section-heading centered">
+        <span class="overline">04 / SEND THE LIGHT FORWARD</span>
+        <h2>A wish can travel <em>far.</em></h2>
+        <p data-i18n="wishesIntro">Choose a message, make it yours, and send a little hope to someone you love.</p>
+      </div>
+      <div class="wish-card">
+        <div class="wish-decoration">✦</div>
+        <span class="wish-label">A NEW YEAR WISH</span>
+        <p id="wishText">May 2027 bring you quiet strength, unexpected joy, good health, meaningful growth, and a thousand reasons to smile.</p>
+        <div class="wish-controls"><button class="round-control" id="prevWish" aria-label="Previous wish">←</button><span id="wishIndex">01 / 05</span><button class="round-control" id="nextWish" aria-label="Next wish">→</button></div>
+        <button class="button button-outline" id="shareWish">Share this wish ↗</button>
+      </div>
+      <div class="guestbook">
+        <div class="guestbook-heading"><div><span class="overline">THE OPEN GUESTBOOK</span><h3>Leave a little <em>light.</em></h3></div><span class="guestbook-symbol">✧</span></div>
+        <p class="guestbook-intro">Write a New Year message for friends, family, or everyone visiting this celebration.</p>
+        <form id="wishForm">
+          <div class="form-row"><label><span>YOUR NAME</span><input id="guestName" maxlength="40" placeholder="Your name" required></label><label><span>YOUR MESSAGE</span><input id="guestMessage" maxlength="180" placeholder="A wish for 2027..." required></label></div>
+          <button class="button button-gold button-small" type="submit">Add my message ↗</button>
+        </form>
+        <div class="guest-messages" id="guestMessages" aria-live="polite"></div>
+        <p class="privacy-note">Guestbook messages are stored locally in this browser. A shared public guestbook requires a connected database.</p>
+      </div>
+    </section>
+
+    <section class="closing-section section-wrap">
+      <div class="closing-stars">✦　✧　✦</div>
+      <span class="overline">HERE'S TO THE UNWRITTEN</span>
+      <h2>May your next chapter<br>be your <em>brightest yet.</em></h2>
+      <p>Walk into 2027 with courage in your heart and possibility in your eyes.</p>
+      <a href="#home" class="button button-gold">Back to the beginning ↑</a>
+      <div class="closing-year">2027</div>
+    </section>
+  </main>
+  <footer class="footer">
+    <a class="brand" href="#home"><span class="brand-mark">✦</span><span>THE <b>GRAND</b> TRANSITION</span></a>
+    <span>MADE FOR THE MOMENT. REMEMBERED FOREVER.</span>
+    <span>© 2026 — 2027</span>
+  </footer>
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
