@@ -1,0 +1,26 @@
+{
+  "about": {
+    "english": 7711,
+    "swahili": 7192
+  },
+  "help": {
+    "english": 8285,
+    "swahili": 8421
+  },
+  "support": {
+    "english": 8343,
+    "swahili": 8471
+  },
+  "faq": {
+    "english": 7986,
+    "swahili": 8533
+  },
+  "terms": {
+    "english": 8061,
+    "swahili": 8395
+  },
+  "privacy": {
+    "english": 8130,
+    "swahili": 8443
+  }
+}
